@@ -1,0 +1,419 @@
+
+<div class="login-page">
+
+  <div class="login-card">
+
+    <!-- LEFT BRANDING SECTION -->
+
+    <div class="login-brand">
+
+      <div class="brand-content">
+
+        <div class="brand-logo">
+
+          <span class="logo-icon">C</span>
+
+          <span>
+            CAR<span class="logo-light">PORTAL</span>
+          </span>
+
+        </div>
+
+        <div class="brand-message">
+
+          <span class="eyebrow">
+            QUALITY ENGINEERING
+          </span>
+
+          <h1>
+            Corrective Action<br />
+            Request System
+          </h1>
+
+          <p>
+            Identify quality issues, manage corrective
+            actions, track root causes and improve
+            operational excellence from one workspace.
+          </p>
+
+          <div class="brand-features">
+
+            <div class="feature-item">
+              <span class="check-icon">✓</span>
+              Corrective action management
+            </div>
+
+            <div class="feature-item">
+              <span class="check-icon">✓</span>
+              Root cause analysis and verification
+            </div>
+
+            <div class="feature-item">
+              <span class="check-icon">✓</span>
+              Role-based access control
+            </div>
+
+            <div class="feature-item">
+              <span class="check-icon">✓</span>
+              Audit history and evidence tracking
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="brand-footer">
+
+          <span class="status-dot"></span>
+
+          Quality · Compliance · Continuous Improvement
+
+        </div>
+
+      </div>
+
+      <div class="circle circle-one"></div>
+
+      <div class="circle circle-two"></div>
+
+      <div class="brand-grid"></div>
+
+    </div>
+
+
+    <!-- RIGHT LOGIN SECTION -->
+
+    <div class="login-content">
+
+      <!-- MOBILE LOGO -->
+
+      <div class="mobile-logo">
+
+        <span class="logo-icon">C</span>
+
+        <span>
+          CAR<span class="logo-light">PORTAL</span>
+        </span>
+
+      </div>
+
+
+      <!-- LOGIN HEADING -->
+
+      <div class="login-heading">
+
+        <span class="welcome-label">
+          QUALITY MANAGEMENT WORKSPACE
+        </span>
+
+        <h2>Welcome back</h2>
+
+        <p>
+          Enter your credentials to access your CAR dashboard.
+        </p>
+
+      </div>
+
+
+      <!-- ERROR MESSAGE -->
+
+      @if (errorMessage()) {
+
+        <div class="error-message" role="alert">
+
+          <span class="error-icon">!</span>
+
+          <span>{{ errorMessage() }}</span>
+
+        </div>
+
+      }
+
+
+      <!-- LOGIN FORM -->
+
+      <form
+        class="login-form"
+        [formGroup]="loginForm"
+        (ngSubmit)="login()"
+        [attr.aria-busy]="loading()"
+        novalidate>
+
+
+        <!-- EMAIL ADDRESS -->
+
+        <div class="form-group">
+
+          <label for="email">
+            Email address <span class="required">*</span>
+          </label>
+
+          <div class="input-wrapper">
+
+            <svg
+              class="input-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true">
+
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="14"
+                rx="3">
+              </rect>
+
+              <path d="m4 7 8 6 8-6"></path>
+
+            </svg>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="Enter your email address"
+              autocomplete="username"
+              maxlength="254"
+              [readOnly]="loading()"
+              [class.invalid]="isInvalid('email')"
+              [attr.aria-invalid]="isInvalid('email')"
+              [attr.aria-describedby]="isInvalid('email')
+                ? 'email-error' : null"
+            />
+
+          </div>
+
+          @if (isInvalid('email')) {
+
+            <small
+              class="validation-error"
+              id="email-error">
+
+              @if (loginForm.controls.email.hasError('required')) {
+
+                Email address is required.
+
+              } @else {
+
+                Please enter a valid email address.
+
+              }
+
+            </small>
+
+          }
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+          <label for="password">
+            Password <span class="required">*</span>
+          </label>
+
+          <div class="input-wrapper password-wrapper">
+
+            <svg
+              class="input-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true">
+
+              <rect
+                x="4"
+                y="10"
+                width="16"
+                height="11"
+                rx="2">
+              </rect>
+
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+
+            </svg>
+
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [readOnly]="loading()"
+              [class.invalid]="isInvalid('password')"
+              [attr.aria-invalid]="isInvalid('password')"
+              [attr.aria-describedby]="isInvalid('password')
+                ? 'password-error' : null"
+            />
+
+
+            <!-- SHOW / HIDE PASSWORD -->
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword()
+                ? 'Hide password' : 'Show password'">
+
+              @if (showPassword()) {
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  aria-hidden="true">
+
+                  <path d="M3 3l18 18"></path>
+
+                  <path d="M10 10a3 3 0 0 0 4 4"></path>
+
+                  <path d="M9 5a12 12 0 0 1 3 0c6 0 10 7 10 7a18 18 0 0 1-3 4"></path>
+
+                  <path d="M6 6C3 8 2 12 2 12s4 7 10 7a12 12 0 0 0 5-1"></path>
+
+                </svg>
+
+              } @else {
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  aria-hidden="true">
+
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"></path>
+
+                  <circle cx="12" cy="12" r="3"></circle>
+
+                </svg>
+
+              }
+
+            </button>
+
+          </div>
+
+          @if (isInvalid('password')) {
+
+            <small
+              class="validation-error"
+              id="password-error">
+
+              Password is required.
+
+            </small>
+
+          }
+
+        </div>
+
+
+        <!-- REMEMBER ME -->
+
+        <div class="form-options">
+
+          <label class="remember-me">
+
+            <input
+              type="checkbox"
+              formControlName="rememberMe"
+            />
+
+            <span>Remember me</span>
+
+          </label>
+
+        </div>
+
+
+        <!-- LOGIN BUTTON -->
+
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="loading()">
+
+          @if (loading()) {
+
+            <span
+              class="spinner"
+              aria-hidden="true">
+            </span>
+
+            <span>Signing you in...</span>
+
+          } @else {
+
+            <span>Sign in to dashboard</span>
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true">
+
+              <path d="M5 12h14"></path>
+
+              <path d="m13 6 6 6-6 6"></path>
+
+            </svg>
+
+          }
+
+        </button>
+
+      </form>
+
+
+      <!-- SECURITY NOTE -->
+
+      <div class="security-note">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true">
+
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"></path>
+
+          <path d="m9 12 2 2 4-4"></path>
+
+        </svg>
+
+        Authorized users only. Contact your administrator
+        for account assistance.
+
+      </div>
+
+
+      <!-- LOGIN FOOTER -->
+
+      <div class="login-bottom">
+
+        <span>
+          © {{ currentYear }} CAR Management System
+        </span>
+
+        <span>
+          Quality Engineering
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
